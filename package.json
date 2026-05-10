@@ -1,0 +1,36 @@
+{
+  "name": "zaptilo-shopify-app",
+  "version": "1.0.0",
+  "description": "Zaptilo WhatsApp Business API for Shopify — send order confirmations, dispatch alerts, COD verification, and abandoned cart recovery messages from your Shopify store.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "db:push": "drizzle-kit push:pg"
+  },
+  "dependencies": {
+    "@shopify/shopify-api": "^11.0.0",
+    "@shopify/shopify-app-express": "^4.0.0",
+    "@shopify/polaris": "^13.0.0",
+    "@shopify/app-bridge-react": "^4.1.0",
+    "next": "^14.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "drizzle-orm": "^0.30.0",
+    "postgres": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.0",
+    "drizzle-kit": "^0.20.0",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.2.0",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

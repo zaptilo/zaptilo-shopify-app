@@ -1,0 +1,54 @@
+# Shopify App configuration. Drives `shopify app deploy` from the Shopify CLI.
+# See https://shopify.dev/docs/apps/tools/cli/configuration
+
+name = "Zaptilo WhatsApp"
+client_id = ""    # filled when you run `shopify app config link` against your Partner Account app
+application_url = "https://your-app.vercel.app"
+embedded = true
+
+[access_scopes]
+scopes = "read_orders,read_customers,read_products"
+
+[auth]
+redirect_urls = [
+  "https://your-app.vercel.app/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2024-10"
+
+  [[webhooks.subscriptions]]
+  topics = ["orders/paid"]
+  uri = "/api/webhooks/orders-paid"
+
+  [[webhooks.subscriptions]]
+  topics = ["orders/fulfilled"]
+  uri = "/api/webhooks/orders-fulfilled"
+
+  [[webhooks.subscriptions]]
+  topics = ["orders/cancelled"]
+  uri = "/api/webhooks/orders-cancelled"
+
+  [[webhooks.subscriptions]]
+  topics = ["checkouts/create"]
+  uri = "/api/webhooks/checkouts-create"
+
+  [[webhooks.subscriptions]]
+  topics = ["checkouts/update"]
+  uri = "/api/webhooks/checkouts-update"
+
+  # GDPR mandatory webhooks
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+  uri = "/api/webhooks/gdpr"
+
+[app_proxy]
+url = "https://your-app.vercel.app/api/proxy"
+subpath = "zaptilo"
+prefix = "apps"
+
+[pos]
+embedded = false
+
+[build]
+include_config_on_deploy = true

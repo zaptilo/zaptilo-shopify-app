@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.vercel/
+out/
+.DS_Store
+.env
+.env.local
+.env.*.local
+*.log
+db/migrations/
